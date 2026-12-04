@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSAT Elementary Level (Grade 4) 互动模拟试卷</title>
+  <style>
+    /* =========================================================
+       Design Tokens & Base Styles (100% Offline, Pure CSS)
+       ========================================================= */
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.18s ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================
+       Top Header & Controls
+       ========================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .timer-btn {
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .timer-btn:hover {
+      background: var(--primary-border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--text-light);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-danger-outline {
+      background: var(--surface);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-soft);
+    }
+
+    /* Section Tabs & Progress Bar */
+    .header-nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      color: inherit;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 190px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       Main Layout
+       ========================================================= */
+    .main-container {
+      max-width: 1280px;
+      margin: 20px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+    }
+
+    /* =========================================================
+       Score Dashboard (Shown after Grading)
+       ========================================================= */
+    .dashboard-card {
+      margin-bottom: 20px;
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .dashboard-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .score-big {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .score-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .score-pct {
+      font-size: 16px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .section-scores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sec-score-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .sec-score-box h4 {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .sec-score-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dashboard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* =========================================================
+       Question Card & Reading Split View
+       ========================================================= */
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-sub {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .q-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flag-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .reading-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .reading-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .passage-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #1e293b;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    .passage-title {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .passage-box p {
+      margin-bottom: 12px;
+    }
+
+    .passage-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-stem {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .q-diagram {
+      margin: 14px 0 18px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .hint-box {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-size: 14px;
+      color: #92400e;
+      margin-bottom: 16px;
+    }
+
+    .explanation-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .explanation-box h4 {
+      font-size: 13.5px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .explanation-box p {
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .explanation-box p:last-child {
+      margin-bottom: 0;
+      color: var(--text-muted);
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================
+       Writing Sample Section
+       ========================================================= */
+    .writing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .writing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .writing-art {
+      background: #f0f7ff;
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .writing-art svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .writing-prompt-text {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--text);
+      text-align: left;
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .writing-textarea {
+      width: 100%;
+      min-height: 290px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      line-height: 1.7;
+      resize: vertical;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .writing-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .word-count-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .rubric-box {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .rubric-toggle {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .rubric-list {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .rubric-item input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    /* =========================================================
+       Sidebar Question Navigator Palette
+       ========================================================= */
+    .sidebar-card {
+      position: sticky;
+      top: 116px;
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .palette-section {
+      margin-bottom: 14px;
+    }
+
+    .palette-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .pal-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pal-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pal-btn.answered {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .pal-btn.current {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .pal-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .pal-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .pal-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-light);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+    }
+
+    /* =========================================================
+       Custom Modal & Toast (Zero alert/confirm)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-box h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge">G4</div>
+        <div class="brand-title">
+          <h1>SSAT Elementary Level 模拟试卷</h1>
+          <p>Grade 4 (Applying for Grade 5) · 30 选择题 + 1 看图写作</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="save-badge" id="saveBadge">
+          <span class="save-dot"></span>
+          <span id="saveText">进度已自动保存</span>
+        </span>
+
+        <div class="timer-box" title="计时器 (Timer)">
+          <span>⏱</span>
+          <span id="timerDisplay">00:00</span>
+          <button class="timer-btn" id="timerToggleBtn" type="button">暂停</button>
+        </div>
+
+        <button class="btn btn-outline" id="exportBtn" type="button" title="导出进度为 JSON 文件">导出进度</button>
+        <button class="btn btn-outline" id="importBtn" type="button" title="从 JSON 文件恢复进度">导入进度</button>
+        <input type="file" id="importFileInput" accept=".json" class="hidden" />
+        <button class="btn btn-danger-outline" id="resetBtn" type="button">重置试卷</button>
+      </div>
+    </div>
+
+    <div class="header-nav">
+      <nav class="section-tabs" id="sectionTabs">
+        <button class="tab-btn active" data-sec="quant" type="button">
+          1. Quantitative 数学 <span class="tab-count" id="cnt-quant">0/10</span>
+        </button>
+        <button class="tab-btn" data-sec="verbal" type="button">
+          2. Verbal 词汇 <span class="tab-count" id="cnt-verbal">0/10</span>
+        </button>
+        <button class="tab-btn" data-sec="reading" type="button">
+          3. Reading 阅读 <span class="tab-count" id="cnt-reading">0/10</span>
+        </button>
+        <button class="tab-btn" data-sec="writing" type="button">
+          4. Writing 写作 <span class="tab-count" id="cnt-writing">0字</span>
+        </button>
+      </nav>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+        </div>
+        <span class="progress-text" id="overallProgressText">0 / 30 题</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <div>
+      <!-- Score Dashboard (Visible after Submit) -->
+      <section class="card dashboard-card hidden" id="scoreDashboard">
+        <div class="dashboard-header">
+          <div>
+            <h2 style="font-size: 18px; margin-bottom: 4px;">成绩报告 · Score Dashboard</h2>
+            <p style="font-size: 13px; color: var(--text-muted);" id="dashboardSubtitle">已完成批改，可点击任意题号查看中英双语解析。</p>
+          </div>
+          <div class="score-big">
+            <span class="score-num" id="totalScoreNum">0 / 30</span>
+            <span class="score-pct" id="totalScorePct">0%</span>
+          </div>
+        </div>
+
+        <div class="section-scores">
+          <div class="sec-score-box">
+            <h4>Quantitative 数学</h4>
+            <div class="sec-score-val" id="scoreQuant">0 / 10</div>
+          </div>
+          <div class="sec-score-box">
+            <h4>Verbal 词汇</h4>
+            <div class="sec-score-val" id="scoreVerbal">0 / 10</div>
+          </div>
+          <div class="sec-score-box">
+            <h4>Reading 阅读</h4>
+            <div class="sec-score-val" id="scoreReading">0 / 10</div>
+          </div>
+        </div>
+
+        <div class="dashboard-controls">
+          <button class="btn btn-outline" id="filterMistakesBtn" type="button">只看错题 (Review Mistakes)</button>
+          <button class="btn btn-primary" id="retryMistakesBtn" type="button">重做错题 (Retry Mistakes)</button>
+        </div>
+      </section>
+
+      <!-- Multiple Choice Question Card -->
+      <section class="card" id="questionCard">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="badge" id="qSectionBadge">Quantitative · 建议 15 分钟</span>
+            <span class="badge badge-sub" id="qNumberBadge">Question 1 of 30</span>
+          </div>
+          <div class="q-tools">
+            <button class="btn btn-outline" id="hintToggleBtn" type="button" style="padding: 5px 11px; font-size: 12px;">💡 显示提示 (Hint)</button>
+            <button class="flag-btn" id="flagBtn" type="button">🚩 标记待查 (Flag)</button>
+          </div>
+        </div>
+
+        <div id="questionBodyWrap">
+          <!-- Dynamically populated for Quant / Verbal / Reading -->
+        </div>
+
+        <div class="hint-box hidden" id="hintBox"></div>
+        <div class="explanation-box hidden" id="explanationBox"></div>
+
+        <div class="q-footer">
+          <button class="btn btn-outline" id="prevBtn" type="button">← 上一题 (Prev)</button>
+          <span style="font-size: 12px; color: var(--text-light);">快捷键：键盘 ← / → 切题</span>
+          <button class="btn btn-primary" id="nextBtn" type="button">下一题 (Next) →</button>
+        </div>
+      </section>
+
+      <!-- Writing Sample Card -->
+      <section class="card hidden" id="writingCard">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="badge">Writing Sample · 建议 15 分钟</span>
+            <span class="badge badge-sub">Picture Prompt (不计分，但会寄送给申请学校)</span>
+          </div>
+        </div>
+
+        <div class="writing-grid">
+          <div class="writing-art">
+            <!-- Charming Inline SVG Illustration: Child discovering a glowing door at the base of a giant oak tree with a curious cat -->
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A child discovering a glowing mysterious door at the base of a giant backyard oak tree while a curious cat watches">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e3a8a"/>
+                  <stop offset="65%" stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#93c5fd"/>
+                </linearGradient>
+                <radialGradient id="doorGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+                  <stop offset="55%" stop-color="#facc15" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Sky & Stars -->
+              <rect width="420" height="300" fill="url(#skyGrad)"/>
+              <circle cx="52" cy="40" r="2" fill="#fef9c3"/>
+              <circle cx="110" cy="28" r="1.5" fill="#fef9c3"/>
+              <circle cx="355" cy="48" r="2.2" fill="#fef9c3"/>
+              <circle cx="385" cy="30" r="1.5" fill="#fef9c3"/>
+              <circle cx="320" cy="70" r="1.5" fill="#fef9c3"/>
+              <!-- Crescent Moon -->
+              <circle cx="66" cy="64" r="16" fill="#fef08a"/>
+              <circle cx="72" cy="60" r="14" fill="#25489c"/>
+
+              <!-- Grass Hills -->
+              <ellipse cx="210" cy="285" rx="260" ry="65" fill="#15803d"/>
+              <ellipse cx="140" cy="295" rx="220" ry="50" fill="#16a34a"/>
+
+              <!-- Giant Oak Tree Trunk & Canopy -->
+              <path d="M165 245 Q180 180 175 110 L245 110 Q242 180 265 245 Q235 255 210 252 Q185 255 165 245 Z" fill="#78350f"/>
+              <path d="M175 150 Q135 125 115 115" stroke="#78350f" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <path d="M242 145 Q285 120 310 112" stroke="#78350f" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <!-- Tree Foliage -->
+              <circle cx="210" cy="72" r="68" fill="#166534"/>
+              <circle cx="145" cy="92" r="52" fill="#15803d"/>
+              <circle cx="275" cy="90" r="54" fill="#15803d"/>
+              <circle cx="210" cy="108" r="46" fill="#16a34a"/>
+
+              <!-- Magical Glow Aura -->
+              <circle cx="210" cy="212" r="52" fill="url(#doorGlow)"/>
+
+              <!-- Mysterious Wooden Arch Door -->
+              <path d="M192 245 L192 204 A18 18 0 0 1 228 204 L228 245 Z" fill="#fef08a" stroke="#b45309" stroke-width="3.5"/>
+              <path d="M196 245 L196 206 A14 14 0 0 1 224 206 L224 245 Z" fill="#fde047"/>
+              <circle cx="219" cy="224" r="2.8" fill="#92400e"/>
+              <!-- Sparkles -->
+              <circle cx="182" cy="196" r="2.5" fill="#fef9c3"/>
+              <circle cx="238" cy="192" r="2" fill="#fef9c3"/>
+              <circle cx="210" cy="176" r="2.2" fill="#fef9c3"/>
+
+              <!-- Child Character (Left, kneeling/leaning in curiosity) -->
+              <circle cx="122" cy="196" r="15" fill="#fed7aa"/>
+              <!-- Hair -->
+              <path d="M107 194 Q112 176 128 180 Q138 183 137 195 Q128 187 107 194 Z" fill="#451a03"/>
+              <!-- Eye -->
+              <circle cx="129" cy="195" r="2" fill="#0f172a"/>
+              <!-- Sweater & Legs -->
+              <path d="M114 211 L134 211 L140 242 L110 242 Z" fill="#ef4444"/>
+              <path d="M113 242 L124 242 L122 264 L112 264 Z" fill="#1e3a8a"/>
+              <path d="M126 242 L138 242 L144 263 L133 264 Z" fill="#1e3a8a"/>
+              <!-- Arm reaching toward glow -->
+              <path d="M132 218 L156 214" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="159" cy="213" r="4" fill="#fed7aa"/>
+
+              <!-- Curious Orange Cat (Right) -->
+              <ellipse cx="294" cy="244" rx="16" ry="12" fill="#f97316"/>
+              <circle cx="282" cy="228" r="11" fill="#f97316"/>
+              <polygon points="274,221 278,210 284,219" fill="#f97316"/>
+              <polygon points="283,219 289,210 292,222" fill="#f97316"/>
+              <circle cx="278" cy="227" r="1.8" fill="#0f172a"/>
+              <path d="M309 242 Q324 232 320 218" stroke="#f97316" stroke-width="5" stroke-linecap="round" fill="none"/>
+            </svg>
+
+            <div class="writing-prompt-text">
+              <strong>Prompt:</strong> Look at the picture carefully. Tell a story about what happens in this picture. Make sure your story has a clear <strong>beginning, middle, and end</strong>.
+              <div style="margin-top: 6px; font-size: 13px; color: var(--text-muted);">
+                中文提示：仔细观察插图，写一个完整的英文故事（包含开头、经过、结尾）。你可以想象门后是什么世界、孩子和猫咪接下来会发生什么奇遇。
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <textarea id="writingTextarea" class="writing-textarea" placeholder="Start writing your story here in English... (输入内容会自动保存)"></textarea>
+            <div class="word-count-bar">
+              <span>实时字数 (Word Count): <strong id="wordCountNum">0</strong> words</span>
+              <span>建议目标：80 – 150 words</span>
+            </div>
+
+            <div class="rubric-box">
+              <button class="rubric-toggle" id="rubricToggleBtn" type="button">
+                <span>📋 写作自查清单 (Self-Check Rubric)</span>
+                <span id="rubricArrow">▼</span>
+              </button>
+              <div class="rubric-list" id="rubricList">
+                <label class="rubric-item">
+                  <input type="checkbox" data-rubric="0" />
+                  <span><strong>Beginning (开头):</strong> Did I introduce the character, setting, and how the glowing door was discovered?</span>
+                </label>
+                <label class="rubric-item">
+                  <input type="checkbox" data-rubric="1" />
+                  <span><strong>Middle (经过):</strong> Is there an exciting event, problem, or adventure after opening the door?</span>
+                </label>
+                <label class="rubric-item">
+                  <input type="checkbox" data-rubric="2" />
+                  <span><strong>End (结尾):</strong> Does the story have a satisfying conclusion?</span>
+                </label>
+                <label class="rubric-item">
+                  <input type="checkbox" data-rubric="3" />
+                  <span><strong>Descriptive Details (细节描写):</strong> Did I use vivid adjectives, sensory words, or dialogue?</span>
+                </label>
+                <label class="rubric-item">
+                  <input type="checkbox" data-rubric="4" />
+                  <span><strong>Mechanics (拼写与语法):</strong> Did I check capital letters, punctuation, and past/present tense consistency?</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sidebar Navigator -->
+    <aside class="card sidebar-card">
+      <div class="sidebar-title">
+        <span>答题卡 · Navigator</span>
+        <span style="font-size: 12px; color: var(--text-light);" id="flaggedCountText">🚩 0</span>
+      </div>
+
+      <div class="palette-section">
+        <div class="palette-label">Quantitative 数学 (1–10)</div>
+        <div class="palette-grid" id="pal-quant"></div>
+      </div>
+
+      <div class="palette-section">
+        <div class="palette-label">Verbal 词汇 (11–20)</div>
+        <div class="palette-grid" id="pal-verbal"></div>
+      </div>
+
+      <div class="palette-section">
+        <div class="palette-label">Reading 阅读 (21–30)</div>
+        <div class="palette-grid" id="pal-reading"></div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background: #fff;"></span>未答</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--primary-soft); border-color: var(--primary);"></span>已答</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--warning);"></span>待查</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--success-soft); border-color: var(--success);"></span>正确</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--danger-soft); border-color: var(--danger);"></span>错误</span>
+      </div>
+
+      <button class="btn btn-success" id="submitBtn" type="button" style="width: 100%; padding: 10px;">
+        ✅ 提交批改 (Submit & Grade)
+      </button>
+    </aside>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box">
+      <h3>确认重置试卷？(Reset Test)</h3>
+      <p>重置后将清空所有已选答案、标记、计时器和作文内容。如果你希望保留当前记录，建议先点击“导出进度”。</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelResetBtn" type="button">取消</button>
+        <button class="btn btn-danger-outline" id="confirmResetBtn" type="button" style="background: var(--danger); color: #fff; border-color: var(--danger);">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================
+       SSAT Elementary Level (Grade 4) Complete Question Bank
+       30 Multiple-Choice Questions (5 Options A-E) + 3 Passages
+       ========================================================= */
+    const PASSAGES = {
+      p1: {
+        title: "Passage 1: Built for the Ocean",
+        type: "Informational / Science",
+        paragraphs: [
+          "Unlike most birds, penguins cannot fly through the air. Instead, their wings have evolved into stiff, flat flippers that act like paddles underwater. Combined with their torpedo-shaped bodies and tightly packed waterproof feathers, these flippers allow penguins to reach speeds of up to 15 miles per hour while chasing fish.",
+          "To stay warm in freezing Antarctic waters, penguins rely on a thick layer of fat called blubber beneath their skin. Their feathers also trap a tiny layer of air close to their bodies, acting just like a cozy winter coat. Although they look clumsy waddling on land, penguins are among the most agile swimmers in the ocean."
+        ]
+      },
+      p2: {
+        title: "Passage 2: Stepping into the Spotlight",
+        type: "Realistic Fiction",
+        paragraphs: [
+          "Leo gripped the edges of his speech cards so tightly that the corners began to curl. From behind the heavy velvet curtain, he could hear the low murmur of hundreds of parents and students filling the school auditorium. His palms felt damp, and his heart thumped like a bass drum.",
+          "For three whole weeks, Leo had practiced his presentation about Mars rovers in front of his bedroom mirror—and even in front of his sleepy golden retriever, Max. Still, the thought of forgetting his very first sentence made him want to vanish.",
+          "Just then, Principal Ramirez smiled and called Leo's name into the microphone. Leo took one slow, steady breath, reminded himself of how hard he had prepared, and stepped out into the bright spotlight. When he saw his mom giving him a thumbs-up from the third row, his voice came out clear and strong."
+        ]
+      },
+      p3: {
+        title: "Passage 3: The Awakening of Silver Creek",
+        type: "Nature / Earth Science",
+        paragraphs: [
+          "During the dry summer months, Silver Creek shrinks to a narrow, quiet trickle that a hiker can easily hop across. The smooth stones along its banks bake in the sun, and the surrounding valley meadows turn golden brown.",
+          "However, when spring arrives and the deep mountain snowpack begins to melt, everything changes. Within days, the once-quiet creek transforms into a roaring torrent that rushes over boulders and fills the entire valley with a steady thunder.",
+          "This seasonal surge of icy water is vital to the valley ecosystem. It carries nutrient-rich soil downstream, refills underground water supplies, and awakens wildflowers, willow trees, and migrating birds that depend on the creek to survive the coming summer."
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      // ==================== SECTION 1: QUANTITATIVE (1-10) ====================
+      {
+        id: 1, section: "quant", sub: "Remainders & Division",
+        stem: "A bakery packs muffins into boxes of 6. On Saturday, the bakery baked 148 muffins. After filling as many full boxes as possible, how many more muffins are needed to complete one additional full box?",
+        options: ["1", "2", "3", "4", "5"],
+        answer: 1,
+        hint: "Divide 148 by 6 to find the remainder. Then see how many more are needed to reach 6.",
+        expEn: "148 ÷ 6 = 24 with a remainder of 4 muffins. To make one more full box of 6, the bakery needs 6 − 4 = 2 more muffins.",
+        expZh: "148 ÷ 6 = 24 盒余 4 个松饼。要凑满下一盒（6 个），还需要 6 − 4 = 2 个松饼。"
+      },
+      {
+        id: 2, section: "quant", sub: "Fractions of a Total",
+        stem: "Maya read 1/4 of her book on Monday and 3/8 of the same book on Tuesday. If the book has 96 pages in total, how many pages does she have left to read?",
+        options: ["24", "30", "36", "48", "60"],
+        answer: 2,
+        hint: "Convert 1/4 to eighths (2/8), add what she read, and find the remaining fraction of 96.",
+        expEn: "1/4 = 2/8. Together she read 2/8 + 3/8 = 5/8 of the book, leaving 3/8 unread. 3/8 of 96 = (96 ÷ 8) × 3 = 12 × 3 = 36 pages.",
+        expZh: "1/4 = 2/8，两天共读了 2/8 + 3/8 = 5/8，还剩 3/8 没读。96 × 3/8 = 36 页。"
+      },
+      {
+        id: 3, section: "quant", sub: "Perimeter & Area",
+        stem: "A rectangular garden has a perimeter of 34 meters. If its length is 5 meters longer than its width, what is the area of the garden in square meters?",
+        diagram: `<svg width="260" height="120" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="45" y="25" width="160" height="72" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="125" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#1e3a8a">Length = w + 5</text>
+          <text x="214" y="65" font-size="13" font-weight="600" fill="#1e3a8a">w</text>
+          <text x="125" y="66" text-anchor="middle" font-size="12" fill="#1d4ed8">Perimeter = 34 m</text>
+        </svg>`,
+        options: ["50", "60", "66", "72", "84"],
+        answer: 2,
+        hint: "Half of the perimeter equals length + width (17 meters). Find two numbers that add to 17 and differ by 5.",
+        expEn: "Length + Width = 34 ÷ 2 = 17. Since Length = Width + 5, Width = 6 m and Length = 11 m. Area = 11 × 6 = 66 square meters.",
+        expZh: "长 + 宽 = 34 ÷ 2 = 17 米。因为长比宽多 5 米，所以宽为 6 米，长为 11 米。面积 = 11 × 6 = 66 平方米。"
+      },
+      {
+        id: 4, section: "quant", sub: "Number Patterns",
+        stem: "Look at the number pattern below:\n3, 7, 15, 31, 63, ___\nWhat is the next number in this pattern?",
+        options: ["95", "115", "125", "126", "127"],
+        answer: 4,
+        hint: "Look at how each number relates to double the previous number (× 2 + 1).",
+        expEn: "Each term is formed by multiplying the previous term by 2 and adding 1: 63 × 2 + 1 = 127.",
+        expZh: "规律是前一项乘以 2 再加 1（3×2+1=7，7×2+1=15...），因此下一项是 63 × 2 + 1 = 127。"
+      },
+      {
+        id: 5, section: "quant", sub: "Elapsed Time",
+        stem: "Soccer practice starts at 3:45 PM and lasts for 1 hour and 35 minutes. What time does soccer practice end?",
+        options: ["4:20 PM", "5:10 PM", "5:15 PM", "5:20 PM", "5:25 PM"],
+        answer: 3,
+        hint: "Add 1 hour first (4:45 PM), then add 15 minutes to reach 5:00 PM, and add the remaining 20 minutes.",
+        expEn: "3:45 PM + 1 hour = 4:45 PM. Adding 35 minutes: 4:45 + 15 min = 5:00 PM, plus 20 more minutes = 5:20 PM.",
+        expZh: "3:45 PM 加 1 小时是 4:45 PM，再加 35 分钟（先加 15 分钟到 5:00 PM，再加 20 分钟）即 5:20 PM。"
+      },
+      {
+        id: 6, section: "quant", sub: "Money Word Problem",
+        stem: "Sam buys 3 notebooks that cost $2.75 each and 1 pen that costs $1.50. If he pays with a $20.00 bill, how much change should he receive?",
+        options: ["$9.75", "$10.25", "$10.75", "$11.25", "$12.25"],
+        answer: 1,
+        hint: "First calculate 3 × $2.75, add $1.50, and subtract the total from $20.00.",
+        expEn: "3 × $2.75 = $8.25. Total cost = $8.25 + $1.50 = $9.75. Change = $20.00 − $9.75 = $10.25.",
+        expZh: "3 本笔记本共 3 × $2.75 = $8.25，加上 $1.50 的笔总共 $9.75。找零 = $20.00 − $9.75 = $10.25。"
+      },
+      {
+        id: 7, section: "quant", sub: "Place Value & Rounding",
+        stem: "What is 4,682 rounded to the nearest hundred?",
+        options: ["4,600", "4,680", "4,690", "4,700", "5,000"],
+        answer: 3,
+        hint: "Look at the tens digit (8). Since 8 is 5 or greater, round the hundreds digit up.",
+        expEn: "The hundreds digit is 6 and the tens digit is 8 (≥ 5), so 4,682 rounds up to 4,700.",
+        expZh: "四舍五入到百位需看十位数字 8（大于等于 5），向百位进 1，结果为 4,700。"
+      },
+      {
+        id: 8, section: "quant", sub: "Geometry & Angles",
+        stem: "In the right triangle shown below, one angle measures 90° and another angle measures 35°. What is the measure of angle x?",
+        diagram: `<svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="35,105 185,105 35,25" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <rect x="35" y="91" width="14" height="14" fill="none" stroke="#d97706" stroke-width="2"/>
+          <text x="44" y="54" font-size="13" font-weight="700" fill="#92400e">x°</text>
+          <text x="135" y="98" font-size="13" font-weight="700" fill="#92400e">35°</text>
+        </svg>`,
+        options: ["45°", "50°", "55°", "65°", "145°"],
+        answer: 2,
+        hint: "The three interior angles of any triangle always add up to 180°.",
+        expEn: "180° − 90° − 35° = 55°.",
+        expZh: "三角形内角和为 180°，因此 x = 180° − 90° − 35° = 55°。"
+      },
+      {
+        id: 9, section: "quant", sub: "Simple Probability",
+        stem: "A bag contains 4 red marbles, 3 blue marbles, and 5 green marbles. If you pick one marble without looking, what is the probability of picking a blue marble?",
+        options: ["1/3", "1/4", "1/5", "3/9", "5/12"],
+        answer: 1,
+        hint: "Count the total number of marbles first, then simplify the fraction (blue / total).",
+        expEn: "Total marbles = 4 + 3 + 5 = 12. Probability of blue = 3/12, which simplifies to 1/4.",
+        expZh: "共有 4 + 3 + 5 = 12 颗弹珠，蓝色有 3 颗，概率为 3/12，约分后为 1/4。"
+      },
+      {
+        id: 10, section: "quant", sub: "Data & Bar Chart",
+        stem: "The bar chart shows the number of books four students read in October. How many more books did Noah and Lucas read together than Emma and Mia read together?",
+        diagram: `<svg width="320" height="175" viewBox="0 0 320 175" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="20" x2="42" y2="140" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="42" y1="140" x2="300" y2="140" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="42" y1="100" x2="300" y2="100" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="42" y1="60" x2="300" y2="60" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <line x1="42" y1="20" x2="300" y2="20" stroke="#e2e8f0" stroke-dasharray="3"/>
+          <text x="34" y="144" text-anchor="end" font-size="11" fill="#475569">0</text>
+          <text x="34" y="104" text-anchor="end" font-size="11" fill="#475569">4</text>
+          <text x="34" y="64" text-anchor="end" font-size="11" fill="#475569">8</text>
+          <text x="34" y="24" text-anchor="end" font-size="11" fill="#475569">12</text>
+          <!-- Emma: 8 -->
+          <rect x="62" y="60" width="38" height="80" rx="4" fill="#60a5fa"/>
+          <text x="81" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">8</text>
+          <text x="81" y="158" text-anchor="middle" font-size="12" fill="#334155">Emma</text>
+          <!-- Noah: 12 -->
+          <rect x="122" y="20" width="38" height="120" rx="4" fill="#2563eb"/>
+          <text x="141" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">12</text>
+          <text x="141" y="158" text-anchor="middle" font-size="12" fill="#334155">Noah</text>
+          <!-- Mia: 6 -->
+          <rect x="182" y="80" width="38" height="60" rx="4" fill="#60a5fa"/>
+          <text x="201" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">6</text>
+          <text x="201" y="158" text-anchor="middle" font-size="12" fill="#334155">Mia</text>
+          <!-- Lucas: 10 -->
+          <rect x="242" y="40" width="38" height="100" rx="4" fill="#2563eb"/>
+          <text x="261" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">10</text>
+          <text x="261" y="158" text-anchor="middle" font-size="12" fill="#334155">Lucas</text>
+        </svg>`,
+        options: ["4", "6", "8", "10", "14"],
+        answer: 2,
+        hint: "Add Noah + Lucas, then add Emma + Mia, and subtract the smaller sum from the larger sum.",
+        expEn: "Noah + Lucas = 12 + 10 = 22. Emma + Mia = 8 + 6 = 14. Difference = 22 − 14 = 8 books.",
+        expZh: "Noah 和 Lucas 共读 12 + 10 = 22 本；Emma 和 Mia 共读 8 + 6 = 14 本；相差 22 − 14 = 8 本。"
+      },
+
+      // ==================== SECTION 2: VERBAL (11-20) ====================
+      {
+        id: 11, section: "verbal", sub: "Synonym (同义词)",
+        stem: "Choose the word that is most nearly similar in meaning to the capitalized word:\n\nRELUCTANT",
+        options: ["eager", "unwilling", "joyful", "careless", "proud"],
+        answer: 1,
+        hint: "Think of someone who hesitates and does not really want to do a chore.",
+        expEn: "RELUCTANT means hesitant or unwilling to do something.",
+        expZh: "RELUCTANT 意为“不情愿的、勉强的”，与 unwilling（不愿意的）同义。"
+      },
+      {
+        id: 12, section: "verbal", sub: "Synonym (同义词)",
+        stem: "Choose the word that is most nearly similar in meaning to the capitalized word:\n\nSCARCE",
+        options: ["abundant", "noisy", "rare", "ancient", "heavy"],
+        answer: 2,
+        hint: "Water is often scarce in a dry desert.",
+        expEn: "SCARCE means hard to find or in short supply, which is closest in meaning to rare.",
+        expZh: "SCARCE 意为“稀缺的、罕见的”，与 rare（稀有的）最接近。"
+      },
+      {
+        id: 13, section: "verbal", sub: "Synonym (同义词)",
+        stem: "Choose the word that is most nearly similar in meaning to the capitalized word:\n\nFRAGILE",
+        options: ["delicate", "sturdy", "shiny", "ordinary", "flexible"],
+        answer: 0,
+        hint: "You often see this word stamped on boxes containing glass.",
+        expEn: "FRAGILE means easily broken or damaged, just like delicate.",
+        expZh: "FRAGILE 意为“易碎的、脆弱的”，与 delicate（娇嫩的、易损的）同义。"
+      },
+      {
+        id: 14, section: "verbal", sub: "Synonym (同义词)",
+        stem: "Choose the word that is most nearly similar in meaning to the capitalized word:\n\nGENEROUS",
+        options: ["selfish", "giving", "clever", "quiet", "strict"],
+        answer: 1,
+        hint: "A generous friend happily shares snacks and toys with others.",
+        expEn: "GENEROUS means willing to give and share freely.",
+        expZh: "GENEROUS 意为“慷慨的、大方的”，与 giving（乐于给予的）同义。"
+      },
+      {
+        id: 15, section: "verbal", sub: "Synonym (同义词)",
+        stem: "Choose the word that is most nearly similar in meaning to the capitalized word:\n\nANXIOUS",
+        options: ["calm", "sleepy", "worried", "amused", "polite"],
+        answer: 2,
+        hint: "How might you feel right before a big test or performance?",
+        expEn: "ANXIOUS means feeling nervous or worried about what might happen.",
+        expZh: "ANXIOUS 意为“焦虑的、担心的”，与 worried 同义。"
+      },
+      {
+        id: 16, section: "verbal", sub: "Analogy (类比 · Tool to Function)",
+        stem: "Thermometer is to temperature as odometer is to ___",
+        options: ["speed", "distance", "fuel", "weather", "altitude"],
+        answer: 1,
+        hint: "A thermometer measures temperature. What does a car's odometer measure?",
+        expEn: "A thermometer measures temperature, and an odometer measures the distance a vehicle has traveled.",
+        expZh: "温度计（thermometer）用来测量温度（temperature），里程表（odometer）用来测量距离（distance）。"
+      },
+      {
+        id: 17, section: "verbal", sub: "Analogy (类比 · Part to Whole)",
+        stem: "Petal is to flower as page is to ___",
+        options: ["pencil", "library", "book", "story", "cover"],
+        answer: 2,
+        hint: "A petal is one physical part that makes up a flower.",
+        expEn: "A petal is a part of a flower, just as a page is a part of a book.",
+        expZh: "花瓣（petal）是花（flower）的组成部分，书页（page）是书（book）的组成部分。"
+      },
+      {
+        id: 18, section: "verbal", sub: "Analogy (类比 · Degree)",
+        stem: "Whisper is to shout as stroll is to ___",
+        options: ["sit", "sprint", "tiptoe", "wander", "rest"],
+        answer: 1,
+        hint: "Whisper is a very quiet way to speak, while shout is a very loud way. Compare slow walking to fast running.",
+        expEn: "Whisper is a soft/low-intensity version of shout; stroll (walk slowly) is a low-intensity version of sprint (run at top speed).",
+        expZh: "低语（whisper）与大喊（shout）是程度对比；漫步（stroll）对应全速冲刺（sprint）。"
+      },
+      {
+        id: 19, section: "verbal", sub: "Analogy (类比 · Category)",
+        stem: "Robin is to bird as salmon is to ___",
+        options: ["ocean", "river", "fish", "bear", "swim"],
+        answer: 2,
+        hint: "A robin is a specific kind of bird. What category does a salmon belong to?",
+        expEn: "A robin is a type of bird, and a salmon is a type of fish.",
+        expZh: "知更鸟（robin）属于鸟类（bird），三文鱼（salmon）属于鱼类（fish）。"
+      },
+      {
+        id: 20, section: "verbal", sub: "Analogy (类比 · Tool to Function)",
+        stem: "Compass is to direction as scale is to ___",
+        options: ["height", "weight", "time", "length", "color"],
+        answer: 1,
+        hint: "A compass tells you direction. What does a scale measure?",
+        expEn: "A compass is used to find direction, and a scale is used to measure weight.",
+        expZh: "指南针（compass）用来辨别方向（direction），秤（scale）用来测量重量（weight）。"
+      },
+
+      // ==================== SECTION 3: READING (21-30) ====================
+      {
+        id: 21, section: "reading", passageId: "p1", sub: "Main Idea",
+        stem: "What is the main idea of Passage 1?",
+        options: [
+          "Penguins are the fastest animals living in Antarctica.",
+          "Penguins have special body features that help them swim and stay warm.",
+          "Most birds prefer flying in the air rather than swimming.",
+          "Penguins look funny when they waddle across the ice.",
+          "Fish are the only food that penguins eat in the ocean."
+        ],
+        answer: 1,
+        hint: "Look at what both paragraphs describe: flippers, torpedo-shaped bodies, blubber, and waterproof feathers.",
+        expEn: "Both paragraphs explain how penguins' physical adaptations (flippers, feathers, blubber) help them swim expertly and stay warm.",
+        expZh: "两段都在介绍企鹅的身体构造（鳍状翼、流线型身体、防水羽毛和脂肪层）如何帮助它们擅长游泳并保暖。"
+      },
+      {
+        id: 22, section: "reading", passageId: "p1", sub: "Supporting Detail",
+        stem: "According to the passage, how do penguins' feathers help keep them warm?",
+        options: [
+          "They change color to absorb more sunlight.",
+          "They fall off during the warmest summer months.",
+          "They trap a tiny layer of air close to the penguin's body.",
+          "They allow penguins to fly away from icy winds.",
+          "They act like paddles to stir the cold water."
+        ],
+        answer: 2,
+        hint: "Check the second sentence of the second paragraph.",
+        expEn: "The passage states: 'Their feathers also trap a tiny layer of air close to their bodies, acting just like a cozy winter coat.'",
+        expZh: "第二段明确提到：企鹅的羽毛能在贴近身体的地方锁住一层薄薄的空气，就像保暖冬衣一样。"
+      },
+      {
+        id: 23, section: "reading", passageId: "p1", sub: "Vocabulary in Context",
+        stem: "In the last sentence, the word 'agile' most nearly means:",
+        options: ["slow and heavy", "able to move quickly and easily", "afraid of danger", "loud and playful", "easy to spot"],
+        answer: 1,
+        hint: "Notice the contrast word 'Although': clumsy on land vs. agile in the ocean.",
+        expEn: "'Agile' is contrasted with 'clumsy', meaning able to move quickly, smoothly, and easily.",
+        expZh: "句子用 Although 将陆地上的 clumsy（笨拙）与水中的 agile 对比，因此 agile 意为“敏捷的、灵活的”。"
+      },
+      {
+        id: 24, section: "reading", passageId: "p2", sub: "Inference",
+        stem: "What can best be inferred about Leo at the beginning of Passage 2?",
+        options: [
+          "He forgot to bring his speech cards to the auditorium.",
+          "He is nervous about speaking in front of a crowd, yet determined to do it.",
+          "He dislikes giving presentations about space and Mars rovers.",
+          "He is angry at Principal Ramirez for calling his name first.",
+          "He did not spend enough time practicing his speech."
+        ],
+        answer: 1,
+        hint: "Notice both his physical signs of nervousness and his decision to step out into the spotlight.",
+        expEn: "Leo's curled cards, damp palms, and thumping heart show nervousness, while his weeks of practice and stepping onstage show determination.",
+        expZh: "紧紧捏卷卡片、手心出汗说明他很紧张，但他坚持练习了三周并最终走上舞台，体现了他虽紧张但依然坚定勇敢。"
+      },
+      {
+        id: 25, section: "reading", passageId: "p2", sub: "Supporting Detail",
+        stem: "Who was one of Leo's practice audiences at home?",
+        options: [
+          "Principal Ramirez",
+          "His younger sister",
+          "His golden retriever, Max",
+          "His science teacher",
+          "His next-door neighbor"
+        ],
+        answer: 2,
+        hint: "Look at the first sentence of the second paragraph.",
+        expEn: "Paragraph 2 states that Leo practiced in front of his bedroom mirror 'and even in front of his sleepy golden retriever, Max.'",
+        expZh: "第二段提到 Leo 曾在卧室镜子前，甚至在他困倦的金毛犬 Max 面前练习演讲。"
+      },
+      {
+        id: 26, section: "reading", passageId: "p2", sub: "Vocabulary in Context",
+        stem: "In paragraph 2, the word 'vanish' most nearly means:",
+        options: ["shout loudly", "disappear completely", "sit down", "start over", "celebrate"],
+        answer: 1,
+        hint: "When someone is very nervous onstage, what do they wish they could do?",
+        expEn: "To 'vanish' means to disappear suddenly or completely.",
+        expZh: "vanish 意为“消失、不见”，符合 Leo 紧张到想立刻消失的心理。"
+      },
+      {
+        id: 27, section: "reading", passageId: "p2", sub: "Plot / Cause & Effect",
+        stem: "What helped Leo's voice come out clear and strong at the end of the passage?",
+        options: [
+          "The auditorium lights went dim.",
+          "Principal Ramirez read the first sentence for him.",
+          "He saw his mom giving him a thumbs-up from the third row.",
+          "Max barked from behind the velvet curtain.",
+          "He decided to skip the first half of his speech."
+        ],
+        answer: 2,
+        hint: "Read the very last sentence of Passage 2.",
+        expEn: "The last sentence explains that when Leo saw his mom giving him a thumbs-up from the third row, his voice came out clear and strong.",
+        expZh: "最后一句提到，当他看到妈妈在第三排向他竖起大拇指时，他的声音变得清晰而有力。"
+      },
+      {
+        id: 28, section: "reading", passageId: "p3", sub: "Vocabulary in Context",
+        stem: "In paragraph 2 of Passage 3, the word 'torrent' most nearly means:",
+        options: [
+          "a frozen sheet of ice",
+          "a dry rocky path",
+          "a fast and powerful rush of water",
+          "a small quiet puddle",
+          "a gentle summer breeze"
+        ],
+        answer: 2,
+        hint: "Look at the clue words right after it: 'roaring', 'rushes over boulders', and 'steady thunder'.",
+        expEn: "The context clues ('roaring', 'rushes over boulders') show that a torrent is a fast, powerful rush of water.",
+        expZh: "根据上下文 roaring（咆哮）、rushes over boulders（冲过巨石），可知 torrent 意为“急流、洪流”。"
+      },
+      {
+        id: 29, section: "reading", passageId: "p3", sub: "Cause & Effect",
+        stem: "What causes Silver Creek to change from a narrow trickle into a powerful stream in spring?",
+        options: [
+          "Heavy summer thunderstorms",
+          "Melting mountain snowpack",
+          "Farmers opening a nearby dam",
+          "Migrating birds building nests",
+          "Underground hot springs"
+        ],
+        answer: 1,
+        hint: "Check the first sentence of the second paragraph.",
+        expEn: "Paragraph 2 says: 'when spring arrives and the deep mountain snowpack begins to melt, everything changes.'",
+        expZh: "第二段明确指出，春天到来、高山积雪（mountain snowpack）开始融化导致溪水暴涨。"
+      },
+      {
+        id: 30, section: "reading", passageId: "p3", sub: "Author's Purpose",
+        stem: "Why did the author most likely write Passage 3?",
+        options: [
+          "To warn hikers not to visit Silver Creek in the summer",
+          "To tell a fictional story about a boy who got lost in a valley",
+          "To explain how seasonal snowmelt transforms a creek and supports nature",
+          "To persuade readers to plant more willow trees in their yards",
+          "To compare Silver Creek with the world's largest rivers"
+        ],
+        answer: 2,
+        hint: "Think about whether the passage is informing, persuading, or telling a fictional story.",
+        expEn: "The passage is an informational text explaining how spring snowmelt changes Silver Creek and helps the valley ecosystem thrive.",
+        expZh: "这是一篇说明文，旨在解释春季融雪如何改变溪流并滋养山谷生态系统。"
+      }
+    ];
+
+    /* =========================================================
+       Application State & localStorage Persistence
+       ========================================================= */
+    const STORAGE_KEY = "ssat_g4_mock_state_v1";
+
+    const DEFAULT_STATE = {
+      answers: {},         // { questionId: optionIndex }
+      flagged: {},         // { questionId: true }
+      currentSection: "quant", // quant | verbal | reading | writing
+      currentIndex: 0,     // 0..29
+      timerSeconds: 0,
+      timerRunning: true,
+      submitted: false,
+      onlyMistakes: false,
+      writingText: "",
+      rubricChecks: [false, false, false, false, false],
+      lastSavedAt: null
+    };
+
+    let state = loadState();
+    let timerInterval = null;
+    let hintVisible = false;
+    let rubricOpen = true;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        state.lastSavedAt = `${hh}:${mm}:${ss}`;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById("saveText").textContent = `进度已自动保存 · ${state.lastSavedAt}`;
+      } catch (e) {
+        document.getElementById("saveText").textContent = "本地存储受限，请使用导出备份";
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    /* =========================================================
+       Timer Logic
+       ========================================================= */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimerLoop() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.timerRunning && !state.submitted) {
+          state.timerSeconds += 1;
+          document.getElementById("timerDisplay").textContent = formatTime(state.timerSeconds);
+          if (state.timerSeconds % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    /* =========================================================
+       Rendering Functions
+       ========================================================= */
+    function getFilteredIndices() {
+      if (state.submitted && state.onlyMistakes) {
+        return QUESTIONS
+          .map((q, idx) => ({ q, idx }))
+          .filter(({ q }) => state.answers[q.id] !== q.answer)
+          .map(({ idx }) => idx);
+      }
+      return QUESTIONS.map((_, idx) => idx);
+    }
+
+    function renderHeaderStats() {
+      const answeredTotal = Object.keys(state.answers).length;
+      const pct = Math.round((answeredTotal / QUESTIONS.length) * 100);
+      document.getElementById("overallProgressFill").style.width = `${pct}%`;
+      document.getElementById("overallProgressText").textContent = `${answeredTotal} / ${QUESTIONS.length} 题`;
+
+      const counts = { quant: 0, verbal: 0, reading: 0 };
+      QUESTIONS.forEach(q => {
+        if (state.answers[q.id] !== undefined) counts[q.section]++;
+      });
+      document.getElementById("cnt-quant").textContent = `${counts.quant}/10`;
+      document.getElementById("cnt-verbal").textContent = `${counts.verbal}/10`;
+      document.getElementById("cnt-reading").textContent = `${counts.reading}/10`;
+
+      const words = state.writingText.trim() ? state.writingText.trim().split(/\s+/).length : 0;
+      document.getElementById("cnt-writing").textContent = `${words}词`;
+      document.getElementById("wordCountNum").textContent = words;
+
+      // Active tab highlight
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sec === state.currentSection);
+      });
+
+      // Timer display
+      document.getElementById("timerDisplay").textContent = formatTime(state.timerSeconds);
+      document.getElementById("timerToggleBtn").textContent = state.timerRunning ? "暂停" : "继续";
+    }
+
+    function renderPalette() {
+      const containers = {
+        quant: document.getElementById("pal-quant"),
+        verbal: document.getElementById("pal-verbal"),
+        reading: document.getElementById("pal-reading")
+      };
+      Object.values(containers).forEach(el => (el.innerHTML = ""));
+
+      let flagCount = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (state.flagged[q.id]) flagCount++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-btn";
+        btn.textContent = q.id;
+
+        if (state.currentSection !== "writing" && state.currentIndex === idx) {
+          btn.classList.add("current");
+        }
+        if (state.flagged[q.id]) btn.classList.add("flagged");
+
+        if (state.submitted) {
+          if (state.answers[q.id] === q.answer) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("wrong");
+          }
+        } else if (state.answers[q.id] !== undefined) {
+          btn.classList.add("answered");
+        }
+
+        btn.addEventListener("click", () => {
+          state.currentSection = q.section;
+          state.currentIndex = idx;
+          hintVisible = false;
+          saveState();
+          renderAll();
+        });
+
+        containers[q.section].appendChild(btn);
+      });
+
+      document.getElementById("flaggedCountText").textContent = `🚩 ${flagCount}`;
+    }
+
+    function renderDashboard() {
+      const dash = document.getElementById("scoreDashboard");
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (!state.submitted) {
+        dash.classList.add("hidden");
+        submitBtn.textContent = "✅ 提交批改 (Submit & Grade)";
+        submitBtn.disabled = false;
+        return;
+      }
+
+      dash.classList.remove("hidden");
+      submitBtn.textContent = "已提交批改 (Graded)";
+      submitBtn.disabled = true;
+
+      let totalCorrect = 0;
+      const secCorrect = { quant: 0, verbal: 0, reading: 0 };
+      QUESTIONS.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          totalCorrect++;
+          secCorrect[q.section]++;
+        }
+      });
+
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      document.getElementById("totalScoreNum").textContent = `${totalCorrect} / ${QUESTIONS.length}`;
+      document.getElementById("totalScorePct").textContent = `${pct}%`;
+      document.getElementById("scoreQuant").textContent = `${secCorrect.quant} / 10`;
+      document.getElementById("scoreVerbal").textContent = `${secCorrect.verbal} / 10`;
+      document.getElementById("scoreReading").textContent = `${secCorrect.reading} / 10`;
+
+      const filterBtn = document.getElementById("filterMistakesBtn");
+      filterBtn.textContent = state.onlyMistakes ? "显示全部题目 (Show All)" : `只看错题 (${QUESTIONS.length - totalCorrect} 题)`;
+      filterBtn.classList.toggle("btn-primary", state.onlyMistakes);
+      filterBtn.classList.toggle("btn-outline", !state.onlyMistakes);
+    }
+
+    function renderQuestionView() {
+      const qCard = document.getElementById("questionCard");
+      const wCard = document.getElementById("writingCard");
+
+      if (state.currentSection === "writing") {
+        qCard.classList.add("hidden");
+        wCard.classList.remove("hidden");
+        document.getElementById("writingTextarea").value = state.writingText;
+        document.querySelectorAll("#rubricList input[type='checkbox']").forEach(cb => {
+          const i = Number(cb.dataset.rubric);
+          cb.checked = !!state.rubricChecks[i];
+        });
+        return;
+      }
+
+      wCard.classList.add("hidden");
+      qCard.classList.remove("hidden");
+
+      const q = QUESTIONS[state.currentIndex];
+      const secNames = {
+        quant: "Quantitative 数学 · 建议 15 分钟",
+        verbal: "Verbal 词汇 · 建议 10 分钟",
+        reading: "Reading 阅读 · 建议 15 分钟"
+      };
+      document.getElementById("qSectionBadge").textContent = `${secNames[q.section]} · ${q.sub}`;
+      document.getElementById("qNumberBadge").textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+
+      const flagBtn = document.getElementById("flagBtn");
+      const isFlagged = !!state.flagged[q.id];
+      flagBtn.classList.toggle("flagged", isFlagged);
+      flagBtn.textContent = isFlagged ? "🚩 已标记待查" : "🚩 标记待查 (Flag)";
+
+      // Build question content (split view if Reading)
+      const wrap = document.getElementById("questionBodyWrap");
+      const letters = ["A", "B", "C", "D", "E"];
+      const userAns = state.answers[q.id];
+
+      const optionsHtml = q.options.map((opt, i) => {
+        let cls = "option-btn";
+        if (state.submitted) {
+          if (i === q.answer) cls += " correct";
+          else if (userAns === i && i !== q.answer) cls += " wrong";
+        } else if (userAns === i) {
+          cls += " selected";
+        }
+        return `
+          <button type="button" class="${cls}" data-opt="${i}" ${state.submitted ? "disabled" : ""}>
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      const questionColHtml = `
+        <div>
+          <div class="q-stem">${q.stem.replace(/\n/g, "<br/>")}</div>
+          ${q.diagram ? `<div class="q-diagram">${q.diagram}</div>` : ""}
+          <div class="options-list">${optionsHtml}</div>
+        </div>
+      `;
+
+      if (q.section === "reading" && q.passageId) {
+        const p = PASSAGES[q.passageId];
+        const pHtml = p.paragraphs.map(par => `<p>${par}</p>`).join("");
+        wrap.innerHTML = `
+          <div class="reading-split">
+            <div class="passage-box">
+              <div class="passage-title">
+                <span>${p.title}</span>
+                <span style="font-size: 11px; color: var(--text-light); font-weight: 500;">${p.type}</span>
+              </div>
+              ${pHtml}
+            </div>
+            ${questionColHtml}
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = questionColHtml;
+      }
+
+      // Attach option click listeners
+      wrap.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.submitted) return;
+          state.answers[q.id] = Number(btn.dataset.opt);
+          saveState();
+          renderAll();
+        });
+      });
+
+      // Hint Box
+      const hintBox = document.getElementById("hintBox");
+      if (hintVisible) {
+        hintBox.textContent = `💡 提示 (Hint): ${q.hint}`;
+        hintBox.classList.remove("hidden");
+      } else {
+        hintBox.classList.add("hidden");
+      }
+
+      // Explanation Box (Shown after submit)
+      const expBox = document.getElementById("explanationBox");
+      if (state.submitted) {
+        const isRight = userAns === q.answer;
+        expBox.innerHTML = `
+          <h4>${isRight ? "✅ 回答正确 (Correct)" : `❌ 正确答案是 ${letters[q.answer]} (Correct Answer: ${letters[q.answer]})`}</h4>
+          <p><strong>Explanation:</strong> ${q.expEn}</p>
+          <p><strong>中文解析：</strong>${q.expZh}</p>
+        `;
+        expBox.classList.remove("hidden");
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      // Prev / Next buttons
+      const list = getFilteredIndices();
+      const pos = list.indexOf(state.currentIndex);
+      document.getElementById("prevBtn").disabled = pos <= 0;
+      document.getElementById("nextBtn").disabled = pos === -1 || pos >= list.length - 1;
+    }
+
+    function renderAll() {
+      renderHeaderStats();
+      renderDashboard();
+      renderPalette();
+      renderQuestionView();
+    }
+
+    /* =========================================================
+       Event Listeners
+       ========================================================= */
+    // Section Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sec = btn.dataset.sec;
+        state.currentSection = sec;
+        if (sec !== "writing") {
+          const firstIdx = QUESTIONS.findIndex(q => q.section === sec);
+          if (firstIdx !== -1) state.currentIndex = firstIdx;
+        }
+        hintVisible = false;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Prev / Next
+    function goStep(delta) {
+      if (state.currentSection === "writing") return;
+      const list = getFilteredIndices();
+      const pos = list.indexOf(state.currentIndex);
+      const nextPos = pos + delta;
+      if (nextPos >= 0 && nextPos < list.length) {
+        state.currentIndex = list[nextPos];
+        state.currentSection = QUESTIONS[state.currentIndex].section;
+        hintVisible = false;
+        saveState();
+        renderAll();
+      }
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => goStep(-1));
+    document.getElementById("nextBtn").addEventListener("click", () => goStep(1));
+
+    // Keyboard shortcuts (Left / Right)
+    document.addEventListener("keydown", e => {
+      if (document.activeElement && (document.activeElement.tagName === "TEXTAREA" || document.activeElement.tagName === "INPUT")) {
+        return;
+      }
+      if (e.key === "ArrowLeft") goStep(-1);
+      if (e.key === "ArrowRight") goStep(1);
+    });
+
+    // Flag & Hint
+    document.getElementById("flagBtn").addEventListener("click", () => {
+      const q = QUESTIONS[state.currentIndex];
+      if (state.flagged[q.id]) delete state.flagged[q.id];
+      else state.flagged[q.id] = true;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("hintToggleBtn").addEventListener("click", () => {
+      hintVisible = !hintVisible;
+      renderQuestionView();
+    });
+
+    // Timer Toggle
+    document.getElementById("timerToggleBtn").addEventListener("click", () => {
+      state.timerRunning = !state.timerRunning;
+      saveState();
+      renderHeaderStats();
+    });
+
+    // Submit & Grade
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      state.submitted = true;
+      state.timerRunning = false;
+      state.onlyMistakes = false;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("试卷已批改完成！可查看成绩报告与双语解析。");
+    });
+
+    // Review Mistakes Filter
+    document.getElementById("filterMistakesBtn").addEventListener("click", () => {
+      const mistakes = QUESTIONS.filter(q => state.answers[q.id] !== q.answer);
+      if (mistakes.length === 0) {
+        showToast("太棒了！你全部答对，没有错题！");
+        return;
+      }
+      state.onlyMistakes = !state.onlyMistakes;
+      if (state.onlyMistakes) {
+        const firstWrongIdx = QUESTIONS.findIndex(q => state.answers[q.id] !== q.answer);
+        state.currentIndex = firstWrongIdx;
+        state.currentSection = QUESTIONS[firstWrongIdx].section;
+      }
+      saveState();
+      renderAll();
+    });
+
+    // Retry Mistakes
+    document.getElementById("retryMistakesBtn").addEventListener("click", () => {
+      const wrongIds = QUESTIONS.filter(q => state.answers[q.id] !== q.answer).map(q => q.id);
+      if (wrongIds.length === 0) {
+        showToast("你已经全对啦，无需重做错题！");
+        return;
+      }
+      wrongIds.forEach(id => delete state.answers[id]);
+      state.submitted = false;
+      state.onlyMistakes = false;
+      state.timerRunning = true;
+      const firstIdx = QUESTIONS.findIndex(q => q.id === wrongIds[0]);
+      state.currentIndex = firstIdx;
+      state.currentSection = QUESTIONS[firstIdx].section;
+      saveState();
+      renderAll();
+      showToast(`已清空 ${wrongIds.length} 道错题的答案，可以重新作答！`);
+    });
+
+    // Writing Textarea & Rubric
+    document.getElementById("writingTextarea").addEventListener("input", e => {
+      state.writingText = e.target.value;
+      saveState();
+      renderHeaderStats();
+    });
+
+    document.querySelectorAll("#rubricList input[type='checkbox']").forEach(cb => {
+      cb.addEventListener("change", () => {
+        state.rubricChecks[Number(cb.dataset.rubric)] = cb.checked;
+        saveState();
+      });
+    });
+
+    document.getElementById("rubricToggleBtn").addEventListener("click", () => {
+      rubricOpen = !rubricOpen;
+      document.getElementById("rubricList").classList.toggle("hidden", !rubricOpen);
+      document.getElementById("rubricArrow").textContent = rubricOpen ? "▼" : "▶";
+    });
+
+    // Export JSON
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      saveState();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `ssat_g4_progress_${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("进度文件已导出 (JSON)");
+    });
+
+    // Import JSON
+    const fileInput = document.getElementById("importFileInput");
+    document.getElementById("importBtn").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (typeof parsed !== "object" || !parsed.answers) throw new Error("Invalid format");
+          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+          saveState();
+          renderAll();
+          showToast("进度已成功恢复！");
+        } catch (err) {
+          showToast("导入失败：请选择有效的 SSAT 进度 JSON 文件。");
+        }
+        fileInput.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("resetBtn").addEventListener("click", () => resetModal.classList.add("open"));
+    document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.remove("open"));
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_STATE);
+      hintVisible = false;
+      saveState();
+      renderAll();
+      resetModal.classList.remove("open");
+      showToast("试卷已重置。");
+    });
+
+    // Initialize
+    window.addEventListener("DOMContentLoaded", () => {
+      if (state.lastSavedAt) {
+        document.getElementById("saveText").textContent = `进度已自动保存 · ${state.lastSavedAt}`;
+      }
+      renderAll();
+      startTimerLoop();
+    });
+  </script>
+</body>
+</html>
